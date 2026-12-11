@@ -16,9 +16,9 @@ async def get_contact_all():
         created_at=dummy_date
     )]
 
-@router.post("/contacts")
-async def create_contact():
-    pass
+@router.post("/contacts", response_model=contact_schema.Contact)
+async def create_contact(body: contact_schema.Contact):
+    return contact_schema.Contact(**body.model_dump())
 
 @router.get("/contacts/{id}")
 async def get_contact():
